@@ -75,7 +75,7 @@ describe('mobile Service Worker refresh behavior', () => {
 
   it('uses cached course metadata when offline so unvisited banks are not required', async () => {
     const { fetchHandler, fetchMock, cacheMatchMock } = loadFetchHandler()
-    const cachedMeta = { 'cross-border-etf': { count: 21 } }
+    const cachedMeta = { 'cross-border-etf': { count: 42 } }
     fetchMock.mockRejectedValue(new Error('Offline'))
     cacheMatchMock.mockResolvedValue(cachedMeta)
     await expect(dispatch(fetchHandler, '/lhn-quiz/_meta.json', '')).resolves.toBe(cachedMeta)

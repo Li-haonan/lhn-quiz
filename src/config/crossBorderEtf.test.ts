@@ -25,8 +25,8 @@ describe('跨境ETF实操课', () => {
   it('保留盘口表、稳定 ID、答案和逐步解析，并与生成文件一致', () => {
     const questions = parseCrossBorderEtfMarkdown(source)
     expect(questions).toEqual(JSON.parse(read('../../public/cross-border-etf-question-bank.json')))
-    expect(questions).toHaveLength(21)
-    expect(new Set(questions.map((q) => q.id)).size).toBe(21)
+    expect(questions).toHaveLength(42)
+    expect(new Set(questions.map((q) => q.id)).size).toBe(42)
     expect(questions.filter((q) => q.multiAnswer)).toHaveLength(2)
     const quote = questions.find((q) => q.id === 'cross-border-etf-02-q01')
     expect(quote?.stem).toContain('| 卖一 | 1.203 | 400 |')
@@ -58,7 +58,7 @@ describe('跨境ETF实操课', () => {
         .map((g) => g.groupId)
         .sort(),
     ).toEqual(order)
-    expect(order.map((id) => getQuestionsByGroup(id, category).length)).toEqual(Array(7).fill(3))
+    expect(order.map((id) => getQuestionsByGroup(id, category).length)).toEqual(Array(7).fill(6))
     expect(searchQuestions('1.2042').some((q) => q.id === 'cross-border-etf-02-q01')).toBe(true)
   })
 })

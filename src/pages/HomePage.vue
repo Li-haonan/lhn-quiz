@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import EtfWalkthrough from '../components/EtfWalkthrough.vue'
 import { ref, computed, onMounted, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useHiddenSite } from '../composables/useHiddenSite'
@@ -446,6 +447,7 @@ const groupViewHint = computed(() => {
       <p class="subtitle">{{ subtitleText }}</p>
     </header>
 
+    <EtfWalkthrough v-if="activeCategory === 'cross-border-etf'" />
     <div v-if="activeSession" class="resume-banner">
       <div class="resume-info">
         <span class="resume-title">继续上次</span>
