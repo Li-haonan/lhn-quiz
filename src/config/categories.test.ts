@@ -7,8 +7,8 @@ import {
 } from './categories'
 
 describe('CATEGORIES config', () => {
-  it('exposes only the power AI question bank', () => {
-    expect(CATEGORIES.map((c) => c.key)).toEqual(['power-ai'])
+  it('exposes the power AI and cross-border ETF question banks', () => {
+    expect(CATEGORIES.map((c) => c.key)).toEqual(['power-ai', 'cross-border-etf'])
   })
 
   it('returns the power AI metadata', () => {
@@ -17,8 +17,8 @@ describe('CATEGORIES config', () => {
     expect(category.bankFile).toBe('power-ai-question-bank.json')
   })
 
-  it('configures power AI as a grouped, non-shuffled category', () => {
-    expect(NO_SHUFFLE_CATEGORIES).toEqual(new Set(['power-ai']))
-    expect(GROUPED_CATEGORIES).toEqual(new Set(['power-ai']))
+  it('configures both categories as grouped and non-shuffled', () => {
+    expect(NO_SHUFFLE_CATEGORIES).toEqual(new Set(['power-ai', 'cross-border-etf']))
+    expect(GROUPED_CATEGORIES).toEqual(new Set(['power-ai', 'cross-border-etf']))
   })
 })

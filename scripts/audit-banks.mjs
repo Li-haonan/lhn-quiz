@@ -18,6 +18,7 @@ const BANKS = [
   'party-question-bank.json',
   'military-question-bank.json',
   'power-ai-question-bank.json',
+  'cross-border-etf-question-bank.json',
 ]
 
 const REQUIRED_FIELDS = ['id', 'groupId', 'stem', 'options', 'answerKey', 'explanation']

@@ -109,6 +109,7 @@ export const AI_SYSTEM_PROMPTS = {
       party: '党史',
       military: '军事理论',
       'power-ai': '电力人工智能',
+      'cross-border-etf': '跨境ETF交易入门实操',
       notes: '学习笔记',
     }
     return `你是一个${categoryNames[category] || category}学科的辅导助手。

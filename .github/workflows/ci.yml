@@ -25,7 +25,9 @@ jobs:
       # The generated JSON is intentionally not committed. CI creates it from the
       # Markdown source so pull requests stay small while testing the real asset.
       - name: Generate Power AI question bank
-        run: npm run parse:power-ai
+        run: |
+          npm run parse:power-ai
+          npm run parse:cross-border-etf
 
       - name: Verify Power AI question counts
         run: |

@@ -25,6 +25,7 @@ const ASSETS_TO_CACHE = [
   'index.html',
   'manifest.json',
   'favicon.svg',
+  '_meta.json',
 ].map(withScope)
 
 self.addEventListener('install', (event) => {
@@ -60,6 +61,7 @@ self.addEventListener('fetch', (event) => {
   if (!isSameOrigin) return
 
   const isQuizBank = url.pathname.endsWith('-question-bank.json')
+  const isBankMeta = url.href === withScope('_meta.json')
   const isAsset = /\.(?:js|css|svg|woff2?)$/.test(url.pathname)
   const isDocument = event.request.destination === 'document'
 
@@ -87,7 +89,7 @@ self.addEventListener('fetch', (event) => {
     return
   }
 
-  if (isAsset) {
+  if (isAsset || isBankMeta) {
     event.respondWith(
       caches.match(event.request).then(async (cached) => {
         // Application assets are network-first too. This is deliberately more

@@ -1,4 +1,10 @@
-export type Category = 'japanese2' | 'history' | 'party' | 'military' | 'power-ai'
+export type Category =
+  | 'japanese2'
+  | 'history'
+  | 'party'
+  | 'military'
+  | 'power-ai'
+  | 'cross-border-etf'
 
 export interface SubBankMeta {
   key: string

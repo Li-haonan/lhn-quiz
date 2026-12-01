@@ -28,6 +28,14 @@ export const COURSE_TREE: TreeNode[] = [
     icon: '述',
     route: '/essay',
   },
+  {
+    type: 'leaf',
+    key: 'cross-border-etf',
+    label: '跨境ETF交易入门实操',
+    category: 'cross-border-etf',
+    subBank: null,
+    icon: '基',
+  },
 ]
 
 export function findLeafByKey(key: string): TreeNode | undefined {

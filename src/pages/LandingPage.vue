@@ -36,7 +36,7 @@ async function refresh() {
       // 按 category 过滤 stats
       const catStats = stats.filter((s) => {
         const id = s.questionId || ''
-        return id.startsWith('power-ai-')
+        return id.startsWith(`${cat.key}-`)
       })
       const done = catStats.filter((s) => s.attemptCount > 0).length
       const totalCorrect = catStats.reduce((sum, s) => sum + s.correctCount, 0)

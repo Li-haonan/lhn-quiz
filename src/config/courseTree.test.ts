@@ -4,7 +4,7 @@ import { CATEGORIES } from './categories'
 
 describe('COURSE_TREE config', () => {
   it('exposes the power AI objective and essay question banks', () => {
-    expect(COURSE_TREE).toHaveLength(2)
+    expect(COURSE_TREE).toHaveLength(3)
     expect(COURSE_TREE[0]).toMatchObject({
       type: 'leaf',
       key: 'power-ai',
@@ -18,6 +18,7 @@ describe('COURSE_TREE config', () => {
       label: '电力人工智能 · 论述题',
       route: '/essay',
     })
+    expect(COURSE_TREE[2]).toMatchObject({ key: 'cross-border-etf', category: 'cross-border-etf' })
   })
 
   it('points every category leaf to a visible category', () => {

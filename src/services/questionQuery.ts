@@ -42,6 +42,7 @@ export function searchQuestions(keyword: string, category?: Category): Question[
         getQuestions('party'),
         getQuestions('military'),
         getQuestions('power-ai'),
+        getQuestions('cross-border-etf'),
       ]
 
   // 带评分的搜索结果

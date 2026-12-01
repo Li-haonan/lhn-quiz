@@ -15,6 +15,10 @@
 
 > **注意**：旧的 `grammar` 和 `word` 分类已合并为 `japanese2`。`public/question-bank.json` 和 `public/word-question-bank.json` 是旧分类的遗留文件，新分类使用 `public/japanese2-question-bank.json`。
 
+## 新增课程：跨境ETF交易入门实操
+
+分类键为 `cross-border-etf`，源文件为 `data/raw/cross-border-etf/course.md`。执行 `npm run parse:cross-border-etf` 和 `npm run generate:meta`。课程用两位章节号和两位题号保持 ID 稳定，支持 Markdown 盘口表。详见[课程和测试说明](cross-border-etf-course.md)。
+
 ## Markdown 题目格式
 
 ### 单选题（最常见）
